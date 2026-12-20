@@ -1,5 +1,5 @@
 import "./style.css";
-import Banner from "../../assets/benner-xandao-app.png";
+import Banner from "../../assets/banner de doces artesanais xandao.webp";
 import { useState } from "react";
 import {
   filtrarProdutos,
@@ -37,7 +37,10 @@ const Home = () => {
   return (
     <div>
       <header className="banner">
-        <img src={Banner} alt="Xandão — Doces artesanais" />
+        <img
+          src={Banner}
+          alt="Xandão Doces — Doces Artesanais — Diversos Sabores"
+        />
         <div className="titulo">
           <h1>Xandão — Doces</h1>
           <p>Doces artesanais feitos para adoçar seus melhores momentos.</p>

@@ -6,7 +6,7 @@
 .banner > img {
   display: block;
   width: 100%;
-  max-height: 420px;
+  height: auto;
   object-fit: contain;
 }
 
@@ -55,10 +55,6 @@
 }
 
 @media (max-width: 768px) {
-  .banner > img {
-    max-height: none;
-  }
-
   .titulo {
     padding: 18px 10px 16px;
   }
