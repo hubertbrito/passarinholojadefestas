@@ -1,10 +1,13 @@
 import "./style.css";
+import {
+  MENSAGEM_PADRAO_PEDIDO,
+  NUMERO_WHATSAPP,
+} from "../../config/catalogo";
+import { Lightbulb, MessageCircle, Wheat } from "lucide-react";
 
 const Cards = ({ produto }) => {
-  // Número de WhatsApp do Brasil (DDD 31)
-  const numeroWhatsApp = '553188220171';
-  const mensagemWhatsApp = `Olá, gostaria de saber mais sobre o produto: ${produto.nome}`;
-  const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagemWhatsApp)}`;
+  const mensagemWhatsApp = MENSAGEM_PADRAO_PEDIDO(produto.nome);
+  const linkWhatsApp = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagemWhatsApp)}`;
 
   return (
     <div className="card">
@@ -17,6 +20,14 @@ const Cards = ({ produto }) => {
           <small>{produto.categoria}</small>
           <div><span className="prop-segmento">Segmento: {produto.segmento}</span></div>
           <p>{produto.descricao}</p>
+          <p className="detalhe-doce">
+            <Wheat size={15} aria-hidden="true" />
+            <span><strong>Ingredientes:</strong> {produto.ingredientes}</span>
+          </p>
+          <p className="detalhe-doce conceito-doce">
+            <Lightbulb size={15} aria-hidden="true" />
+            <span><strong>Conceito:</strong> {produto.conceito}</span>
+          </p>
         </div>
         <div className="detalhes-cards">
           <a
@@ -25,6 +36,7 @@ const Cards = ({ produto }) => {
             rel="noopener noreferrer"
             className="botao-whatsapp"
           >
+            <MessageCircle size={18} aria-hidden="true" />
             Saiba Mais
           </a>
         </div>

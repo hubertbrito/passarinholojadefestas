@@ -1,5 +1,5 @@
 import "./style.css";
-import Banner from "../../assets/banner.png";
+import Banner from "../../assets/benner-xandao-app.png";
 import { useState } from "react";
 import {
   filtrarProdutos,
@@ -9,17 +9,23 @@ import {
 import Cards from "../../components/Cards";
 import Categorias from "../../components/Categorias";
 import CampoDeBusca from "../../components/CampoDeBusca";
+import { CATEGORIA_INICIAL } from "../../config/catalogo";
 
 const Home = () => {
   const [dadosFiltrados, setDadosFiltrados] = useState(produtosEntradas);
   const [textoBuscaDigitado, setTextoBuscaDigitado] = useState("");
 
-  const [botaoClicado, setBotaoClicado] = useState("Entradas");
+  const [botaoClicado, setBotaoClicado] = useState(CATEGORIA_INICIAL);
 
   const handleBusca = (textoDigitado) => {
     setTextoBuscaDigitado(textoDigitado);
-    textoDigitado.length >= 3 && setDadosFiltrados(buscarProduto(textoDigitado));
-    setBotaoClicado("");
+
+    if (textoDigitado.trim().length < 3) {
+      setDadosFiltrados(filtrarProdutos(botaoClicado));
+      return;
+    }
+
+    setDadosFiltrados(buscarProduto(textoDigitado));
   };
 
   const handleFiltro = (categoria) => {
@@ -31,12 +37,10 @@ const Home = () => {
   return (
     <div>
       <header className="banner">
-        <img src={Banner} alt="banner" />
+        <img src={Banner} alt="Xandão — Doces artesanais" />
         <div className="titulo">
-          <h1></h1>
-          <p>
-            
-          </p>
+          <h1>Xandão — Doces</h1>
+          <p>Doces artesanais feitos para adoçar seus melhores momentos.</p>
         </div>
       </header>
       <main className="container-principal">
@@ -49,7 +53,7 @@ const Home = () => {
 
         <section className="secao-cards">
           <div>
-            <h2>Vitrine Virtual</h2>
+            <h2>Vitrine de doces artesanais</h2>
           </div>
 
           <div className="container-cards">

@@ -1,51 +1,54 @@
 .secao-categorias {
-    width: 100%;
-    max-width: 1024px;
-    padding: 3px;
-  }
-  
-  .secao-categorias div h2{
-    margin-bottom: 20px;
-  }
-  
-  .container-botoes {
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  
-  .container-botoes button {
-    padding: 10px 0px;
-    flex: 1 1 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border: 0;
-    border-radius: 4px;
-  }
-  
-  .container-botoes button:hover {
-    background-color: #DAA520;
-  }
-  
-  .container-botoes button img {
-    width: 20px;
-  }
-  
-  .acenderBtn {
-    background-color: #DAA520;
-  }
+  width: 100%;
+  padding: 3px 0;
+}
 
-  @media (max-width: 768px){
-    .secao-categorias {
-      width: 100%;
-      max-width: 99vw;
-      padding: 3px;
-    }
+.container-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.container-botoes button {
+  display: flex;
+  flex: 1 1 150px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: #3B2314;
+  background-color: #F3ECE2;
+  border: 1px solid #DFD0BE;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.container-botoes button:hover {
+  border-color: #4A2511;
+}
+
+.container-botoes button svg {
+  flex-shrink: 0;
+}
+
+.container-botoes .acenderBtn {
+  color: #FFFFFF;
+  background-color: #4A2511;
+  border-color: #4A2511;
+}
+
+.container-botoes button:focus-visible {
+  outline: 3px solid rgba(74, 37, 17, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .container-botoes button {
+    flex-basis: 100%;
   }
+}

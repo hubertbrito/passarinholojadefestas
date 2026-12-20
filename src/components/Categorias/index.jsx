@@ -1,75 +1,28 @@
 import "./style.css";
-
-
-import icone1 from "../../assets/toalhas.png";
-import icone2 from "../../assets/juninos-fantasias.png";
-import icone3 from "../../assets/icone-temas.png";
-import icone4 from "../../assets/icone-pecas.png";
-import icone5 from "../../assets/icone-fantasias.png";
-import icone6 from "../../assets/sobremesa.png";
-import icone7 from "../../assets/velas-biscuit.png"; 
-import icone8 from "../../assets/casamento.png";
-
+import { CATEGORIAS } from "../../config/catalogo";
+import { Cookie, LayoutGrid, Square } from "lucide-react";
 
 const Categorias = ({ handleFiltro, botaoClicado }) => {
+  const icones = [LayoutGrid, Square, Cookie];
+
   return (
     <section className="secao-categorias">
       <div className="container-botoes">
+        {CATEGORIAS.map((categoria, indice) => {
+          const Icone = icones[indice];
 
-        <button
-          className={botaoClicado === "Casamentos" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Casamentos")}
-        >
-          <img src={icone8} alt="ícone" />Casamentos
-        </button>
-
-        <button
-          className={botaoClicado === "Juninos e Fantasias" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Juninos e Fantasias")}
-        >
-          <img src={icone2} alt="ícone" />Juninos e Fantasias
-        </button>
-
-        <button
-          className={botaoClicado === "Temas e Decorações" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Temas e Decorações")}
-        >
-          <img src={icone3} alt="ícone" />Temas e Decorações
-        </button>
-        <button
-          className={botaoClicado === "Decoração/peças" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Decoração/peças")}
-        >
-          <img src={icone4} alt="ícone" />Decoração/peças
-        </button>
-
-        <button
-          className={botaoClicado === "Bolo Fake" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Bolo Fake")}
-        >
-          <img src={icone5} alt="ícone" />Bolo fake
-        </button>
-
-        <button
-          className={botaoClicado === "Toalhas" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Toalhas")}
-        >
-          <img src={icone1} alt="ícone" />Toalhas
-        </button>
-
-        <button
-          className={botaoClicado === "Buffet" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Buffet")}
-        >
-          <img src={icone6} alt="ícone" />Buffet
-        </button>
-
-        <button
-          className={botaoClicado === "Velas de Biscuit" ? "acenderBtn" : "apagarBtn"}
-          onClick={() => handleFiltro("Velas de Biscuit")}
-        >
-          <img src={icone7} alt="ícone" />Velas de Biscuit
-        </button>
+          return (
+            <button
+              key={categoria}
+              className={botaoClicado === categoria ? "acenderBtn" : "apagarBtn"}
+              aria-pressed={botaoClicado === categoria}
+              onClick={() => handleFiltro(categoria)}
+            >
+              <Icone size={20} strokeWidth={1.8} aria-hidden="true" />
+              {categoria}
+            </button>
+          );
+        })}
       </div>
     </section>
   );

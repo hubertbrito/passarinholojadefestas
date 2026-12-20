@@ -1,92 +1,127 @@
 .card {
-    width: 250px;
-    padding: 3px;
-    flex-grow: 1;
-    border: 1px solid goldenrod;
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-  }
-  
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid #EADFD2;
+  border-radius: 12px;
+  box-shadow: 0 5px 16px rgba(74, 37, 17, 0.09);
+}
+
+.card figure {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.card figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.container-informacoes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.container-informacoes > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.container-informacoes h4 {
+  color: #2E160A;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.container-informacoes small {
+  color: #4A2511;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.container-informacoes p {
+  color: #4F443C;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.detalhe-doce {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.detalhe-doce svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.conceito-doce {
+  color: #6E472B !important;
+  font-style: italic;
+}
+
+.prop-segmento {
+  color: #6E472B;
+  font-size: 12px;
+}
+
+.detalhes-cards {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+  padding-top: 12px;
+}
+
+.botao-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 16px;
+  color: #FFFFFF;
+  background-color: #1FA855;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.botao-whatsapp:hover {
+  background-color: #188744;
+}
+
+.botao-whatsapp:focus-visible {
+  outline: 3px solid rgba(31, 168, 85, 0.3);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
   .card figure {
-    height: 100%;
-  }
-  
-  .card figure img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 4px;
+    aspect-ratio: 1 / 1;
   }
 
-  .detalhes-cards {
-    font-size: 12px;
-    padding-top: 12px;
-  }
-
-  p {
-    font-size: 14px;
-  }
-
-  .prop-segmento {
-    color: rgb(154, 118, 28);
-    font-size: 12px;
-    margin: 0;
-    padding: 0;
-
-  }
-  
   .container-informacoes {
-    padding: 10px;
-    flex: 1 1 150px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  
-  .container-informacoes div:nth-child(1) {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  
-  .container-informacoes div small {
-    color: goldenrod;
-  }
-  
-  .container-informacoes div:nth-child(2) {
-    text-align: right;
-    font-weight: 600;
-  }
-  .botao-whatsapp {
-    display: inline-block; /* Para que ocupe apenas o espaço necessário */
-    background-color: #25D366; /* Cor verde do WhatsApp */
-    color: white;
-    padding: 10px 15px;
-    border-radius: 5px;
-    text-decoration: none; /* Remove o sublinhado padrão de links */
-    font-weight: bold;
-    font-size: 14px;
-    transition: background-color 0.3s ease; /* Transição suave ao passar o mouse */
-  }
-  
-  .botao-whatsapp:hover {
-    background-color: #128C7E; /* Verde mais escuro ao passar o mouse */
-  }
-  
-  /* Opcional: Estilos para o container dos detalhes do card, se necessário */
-  .detalhes-cards {
-    display: flex;
-    justify-content: flex-end; /* Alinha o botão à direita */
-    align-items: center; /* Alinha verticalmente ao centro (se houver outros elementos) */
-    margin-top: 10px; /* Adiciona um pouco de espaço acima do botão */
+    padding: 14px;
   }
 
-  @media (max-width: 768px){
-    .card {
-     width: 100%;
-    }
+  .botao-whatsapp {
+    width: 100%;
   }
+}
 
  
