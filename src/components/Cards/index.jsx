@@ -37,7 +37,7 @@ const Cards = ({ produto }) => {
             className="botao-whatsapp"
           >
             <MessageCircle size={18} aria-hidden="true" />
-            Saiba Mais
+            Fazer pedido
           </a>
         </div>
       </div>
